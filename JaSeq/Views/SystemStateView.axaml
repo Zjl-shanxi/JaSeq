@@ -1,0 +1,34 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:viewModels="clr-namespace:JaSeq.ViewModels"
+			 mc:Ignorable="d" d:DesignWidth="260" d:DesignHeight="48"
+			 x:Class="JaSeq.Views.SystemStateView"
+			 x:DataType="viewModels:SystemStateVM">
+	<!--  顶栏用户信息块：头像占位 + 用户名 + 手机号，替代原先的 Welcome 标签  -->
+	<Border Classes="shell-status-chip" Padding="10,6" VerticalAlignment="Center">
+		<Grid ColumnDefinitions="Auto,Auto" ColumnSpacing="10">
+			<!--  圆形头像占位，使用用户名首字母即可保持简洁，无需额外资源  -->
+			<Border Width="30" Height="30" CornerRadius="15"
+					Background="{StaticResource AppShellAccentSoftBrush}"
+					BorderBrush="{StaticResource AppShellBorderBrush}" BorderThickness="1"
+					VerticalAlignment="Center">
+				<TextBlock Text="U"
+						   FontSize="13" FontWeight="SemiBold"
+						   Foreground="{StaticResource AppShellPrimaryBrush}"
+						   HorizontalAlignment="Center" VerticalAlignment="Center" />
+			</Border>
+			<StackPanel Grid.Column="1" Spacing="1" VerticalAlignment="Center">
+				<TextBlock Text="{Binding Model.SystemState.UserName}"
+						   FontSize="12.5" FontWeight="SemiBold"
+						   Foreground="{StaticResource AppShellTitleBrush}"
+						   TextTrimming="CharacterEllipsis" MaxWidth="150" />
+				<TextBlock Text="{Binding Model.SystemState.UserPhone}"
+						   FontSize="11"
+						   Foreground="{StaticResource AppShellMutedBrush}"
+						   TextTrimming="CharacterEllipsis" MaxWidth="150" />
+			</StackPanel>
+		</Grid>
+	</Border>
+</UserControl>

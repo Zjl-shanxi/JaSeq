@@ -1,0 +1,409 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:conv="clr-namespace:JaSeq.Converter">
+	<Styles.Resources>
+		<!--  软件外壳配色：沿用公司测试系统统一的浅色商务蓝外观  -->
+		<SolidColorBrush x:Key="AppShellBackgroundBrush">#F2F5FA</SolidColorBrush>
+		<SolidColorBrush x:Key="AppShellSurfaceBrush">#FFFFFF</SolidColorBrush>
+		<SolidColorBrush x:Key="AppShellSoftBrush">#F7FAFD</SolidColorBrush>
+		<SolidColorBrush x:Key="AppShellAccentSoftBrush">#EDF4FF</SolidColorBrush>
+		<SolidColorBrush x:Key="AppShellBorderBrush">#DCE5F0</SolidColorBrush>
+		<SolidColorBrush x:Key="AppShellBorderStrongBrush">#C7D5E6</SolidColorBrush>
+		<SolidColorBrush x:Key="AppShellTitleBrush">#152C46</SolidColorBrush>
+		<SolidColorBrush x:Key="AppShellTextBrush">#41566E</SolidColorBrush>
+		<SolidColorBrush x:Key="AppShellMutedBrush">#56687D</SolidColorBrush>
+		<SolidColorBrush x:Key="AppShellPrimaryBrush">#234B84</SolidColorBrush>
+		<SolidColorBrush x:Key="AppShellPrimaryHoverBrush">#2C5B9E</SolidColorBrush>
+		<SolidColorBrush x:Key="AppShellErrorBrush">#C31F1F</SolidColorBrush>
+		<SolidColorBrush x:Key="AppShellWarningBrush">#C46A00</SolidColorBrush>
+		<SolidColorBrush x:Key="AppShellSuccessBrush">#1E7A4A</SolidColorBrush>
+		<SolidColorBrush x:Key="AppShellErrorSoftBrush">#FBF2F2</SolidColorBrush>
+		<SolidColorBrush x:Key="AppShellWarningSoftBrush">#FBF6EC</SolidColorBrush>
+		<SolidColorBrush x:Key="AppShellSuccessSoftBrush">#EAF6EF</SolidColorBrush>
+
+		<!--  Ursa LoadingContainer 的转圈图标取用该资源键，保持与主色一致  -->
+		<SolidColorBrush x:Key="LoadingIconForeground">#234B84</SolidColorBrush>
+
+		<!--  日志级别配色转换器：日志面板按级别取前景色 / 浅色底 / 描边 / 色条  -->
+		<conv:LogLevelToColorConverter x:Key="LogLevelToColorConverter" />
+
+		<!--  导航按钮主题：完全自绘，避免与 Semi 内置按钮模板的配色互相覆盖  -->
+		<ControlTheme x:Key="NavButtonTheme" TargetType="Button">
+			<Setter Property="Background" Value="Transparent" />
+			<Setter Property="BorderBrush" Value="Transparent" />
+			<Setter Property="BorderThickness" Value="3,0,0,0" />
+			<Setter Property="CornerRadius" Value="8" />
+			<Setter Property="Padding" Value="12,9" />
+			<Setter Property="Margin" Value="8,2" />
+			<Setter Property="HorizontalAlignment" Value="Stretch" />
+			<Setter Property="HorizontalContentAlignment" Value="Left" />
+			<Setter Property="Foreground" Value="{StaticResource AppShellTextBrush}" />
+			<Setter Property="Cursor" Value="Hand" />
+			<Setter Property="FontSize" Value="14" />
+			<Setter Property="Template">
+				<ControlTemplate>
+					<Border
+						Padding="{TemplateBinding Padding}"
+						Background="{TemplateBinding Background}"
+						BorderBrush="{TemplateBinding BorderBrush}"
+						BorderThickness="{TemplateBinding BorderThickness}"
+						CornerRadius="{TemplateBinding CornerRadius}">
+						<ContentPresenter HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+					</Border>
+				</ControlTemplate>
+			</Setter>
+			<Style Selector="^:pointerover">
+				<Setter Property="Background" Value="#F1F6FF" />
+			</Style>
+			<Style Selector="^.selected">
+				<Setter Property="Background" Value="{StaticResource AppShellAccentSoftBrush}" />
+				<Setter Property="BorderBrush" Value="{StaticResource AppShellPrimaryBrush}" />
+				<Setter Property="Foreground" Value="{StaticResource AppShellPrimaryBrush}" />
+				<Setter Property="FontWeight" Value="SemiBold" />
+			</Style>
+		</ControlTheme>
+
+		<!--  主操作按钮主题：主色实底白字  -->
+		<ControlTheme x:Key="PrimaryButtonTheme" TargetType="Button">
+			<Setter Property="Background" Value="{StaticResource AppShellPrimaryBrush}" />
+			<Setter Property="BorderBrush" Value="{StaticResource AppShellPrimaryBrush}" />
+			<Setter Property="BorderThickness" Value="1" />
+			<Setter Property="Foreground" Value="#FFFFFF" />
+			<Setter Property="CornerRadius" Value="8" />
+			<Setter Property="Padding" Value="14,8" />
+			<Setter Property="FontSize" Value="13" />
+			<Setter Property="MinHeight" Value="34" />
+			<Setter Property="HorizontalContentAlignment" Value="Center" />
+			<Setter Property="VerticalContentAlignment" Value="Center" />
+			<Setter Property="Cursor" Value="Hand" />
+			<Setter Property="Template">
+				<ControlTemplate>
+					<Border
+						Padding="{TemplateBinding Padding}"
+						Background="{TemplateBinding Background}"
+						BorderBrush="{TemplateBinding BorderBrush}"
+						BorderThickness="{TemplateBinding BorderThickness}"
+						CornerRadius="{TemplateBinding CornerRadius}">
+						<ContentPresenter
+							HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+							VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+							Content="{TemplateBinding Content}"
+							ContentTemplate="{TemplateBinding ContentTemplate}" />
+					</Border>
+				</ControlTemplate>
+			</Setter>
+			<Style Selector="^:pointerover">
+				<Setter Property="Background" Value="{StaticResource AppShellPrimaryHoverBrush}" />
+				<Setter Property="BorderBrush" Value="{StaticResource AppShellPrimaryHoverBrush}" />
+			</Style>
+			<Style Selector="^:pressed">
+				<Setter Property="Background" Value="#1B3A68" />
+				<Setter Property="BorderBrush" Value="#1B3A68" />
+			</Style>
+			<Style Selector="^:disabled">
+				<Setter Property="Opacity" Value="0.45" />
+			</Style>
+		</ControlTheme>
+
+		<!--  次级按钮主题：主色描边浅底  -->
+		<ControlTheme x:Key="SecondaryButtonTheme" TargetType="Button">
+			<Setter Property="Background" Value="{StaticResource AppShellAccentSoftBrush}" />
+			<Setter Property="BorderBrush" Value="{StaticResource AppShellPrimaryBrush}" />
+			<Setter Property="BorderThickness" Value="1" />
+			<Setter Property="Foreground" Value="{StaticResource AppShellPrimaryBrush}" />
+			<Setter Property="CornerRadius" Value="8" />
+			<Setter Property="Padding" Value="14,8" />
+			<Setter Property="FontSize" Value="13" />
+			<Setter Property="MinHeight" Value="34" />
+			<Setter Property="HorizontalContentAlignment" Value="Center" />
+			<Setter Property="VerticalContentAlignment" Value="Center" />
+			<Setter Property="Cursor" Value="Hand" />
+			<Setter Property="Template">
+				<ControlTemplate>
+					<Border
+						Padding="{TemplateBinding Padding}"
+						Background="{TemplateBinding Background}"
+						BorderBrush="{TemplateBinding BorderBrush}"
+						BorderThickness="{TemplateBinding BorderThickness}"
+						CornerRadius="{TemplateBinding CornerRadius}">
+						<ContentPresenter
+							HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+							VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+							Content="{TemplateBinding Content}"
+							ContentTemplate="{TemplateBinding ContentTemplate}" />
+					</Border>
+				</ControlTemplate>
+			</Setter>
+			<Style Selector="^:pointerover">
+				<Setter Property="Background" Value="#E0EDFC" />
+			</Style>
+			<Style Selector="^:pressed">
+				<Setter Property="Background" Value="#D2E3F8" />
+			</Style>
+			<Style Selector="^:disabled">
+				<Setter Property="Opacity" Value="0.45" />
+			</Style>
+		</ControlTheme>
+
+		<!--  工具按钮主题：浅灰底主色字，用于刷新/保存等次要操作  -->
+		<ControlTheme x:Key="GhostButtonTheme" TargetType="Button">
+			<Setter Property="Background" Value="{StaticResource AppShellSoftBrush}" />
+			<Setter Property="BorderBrush" Value="{StaticResource AppShellBorderBrush}" />
+			<Setter Property="BorderThickness" Value="1" />
+			<Setter Property="Foreground" Value="{StaticResource AppShellPrimaryBrush}" />
+			<Setter Property="CornerRadius" Value="8" />
+			<Setter Property="Padding" Value="12,7" />
+			<Setter Property="FontSize" Value="13" />
+			<Setter Property="MinHeight" Value="32" />
+			<Setter Property="HorizontalContentAlignment" Value="Center" />
+			<Setter Property="VerticalContentAlignment" Value="Center" />
+			<Setter Property="Cursor" Value="Hand" />
+			<Setter Property="Template">
+				<ControlTemplate>
+					<Border
+						Padding="{TemplateBinding Padding}"
+						Background="{TemplateBinding Background}"
+						BorderBrush="{TemplateBinding BorderBrush}"
+						BorderThickness="{TemplateBinding BorderThickness}"
+						CornerRadius="{TemplateBinding CornerRadius}">
+						<ContentPresenter
+							HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+							VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+							Content="{TemplateBinding Content}"
+							ContentTemplate="{TemplateBinding ContentTemplate}" />
+					</Border>
+				</ControlTemplate>
+			</Setter>
+			<Style Selector="^:pointerover">
+				<Setter Property="Background" Value="#F1F6FF" />
+				<Setter Property="BorderBrush" Value="{StaticResource AppShellBorderStrongBrush}" />
+			</Style>
+			<Style Selector="^:pressed">
+				<Setter Property="Background" Value="#E4EEFB" />
+			</Style>
+			<Style Selector="^:disabled">
+				<Setter Property="Opacity" Value="0.45" />
+			</Style>
+		</ControlTheme>
+
+		<!--  列表行内小按钮：尺寸收紧，避免一行里三个按钮把行高撑起来  -->
+		<ControlTheme x:Key="RowButtonTheme" TargetType="Button">
+			<Setter Property="Background" Value="{StaticResource AppShellSoftBrush}" />
+			<Setter Property="BorderBrush" Value="{StaticResource AppShellBorderBrush}" />
+			<Setter Property="BorderThickness" Value="1" />
+			<Setter Property="Foreground" Value="{StaticResource AppShellPrimaryBrush}" />
+			<Setter Property="CornerRadius" Value="6" />
+			<Setter Property="Padding" Value="10,3" />
+			<Setter Property="FontSize" Value="12" />
+			<Setter Property="MinHeight" Value="26" />
+			<Setter Property="Margin" Value="0,2" />
+			<Setter Property="HorizontalContentAlignment" Value="Center" />
+			<Setter Property="VerticalContentAlignment" Value="Center" />
+			<Setter Property="Cursor" Value="Hand" />
+			<Setter Property="Template">
+				<ControlTemplate>
+					<Border
+						Padding="{TemplateBinding Padding}"
+						Background="{TemplateBinding Background}"
+						BorderBrush="{TemplateBinding BorderBrush}"
+						BorderThickness="{TemplateBinding BorderThickness}"
+						CornerRadius="{TemplateBinding CornerRadius}">
+						<ContentPresenter
+							HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+							VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+							Content="{TemplateBinding Content}" />
+					</Border>
+				</ControlTemplate>
+			</Setter>
+			<Style Selector="^.primary">
+				<Setter Property="Background" Value="{StaticResource AppShellPrimaryBrush}" />
+				<Setter Property="BorderBrush" Value="{StaticResource AppShellPrimaryBrush}" />
+				<Setter Property="Foreground" Value="#FFFFFF" />
+			</Style>
+			<Style Selector="^:pointerover">
+				<Setter Property="Background" Value="#F1F6FF" />
+				<Setter Property="BorderBrush" Value="{StaticResource AppShellBorderStrongBrush}" />
+			</Style>
+			<Style Selector="^.primary:pointerover">
+				<Setter Property="Background" Value="{StaticResource AppShellPrimaryHoverBrush}" />
+				<Setter Property="BorderBrush" Value="{StaticResource AppShellPrimaryHoverBrush}" />
+			</Style>
+		</ControlTheme>
+	</Styles.Resources>
+
+	<!--  页面容器  -->
+	<Style Selector="Border.page-root">
+		<Setter Property="Background" Value="{StaticResource AppShellBackgroundBrush}" />
+		<Setter Property="Padding" Value="16" />
+	</Style>
+	<Style Selector="Border.page-card">
+		<Setter Property="Background" Value="{StaticResource AppShellSurfaceBrush}" />
+		<Setter Property="BorderBrush" Value="{StaticResource AppShellBorderBrush}" />
+		<Setter Property="BorderThickness" Value="1" />
+		<Setter Property="CornerRadius" Value="12" />
+		<Setter Property="Padding" Value="16" />
+		<Setter Property="BoxShadow" Value="0 4 12 0 #080F172A" />
+	</Style>
+	<Style Selector="Border.page-card-flat">
+		<Setter Property="Background" Value="{StaticResource AppShellSurfaceBrush}" />
+		<Setter Property="BorderBrush" Value="{StaticResource AppShellBorderBrush}" />
+		<Setter Property="BorderThickness" Value="1" />
+		<Setter Property="CornerRadius" Value="12" />
+		<Setter Property="Padding" Value="12" />
+	</Style>
+	<Style Selector="Border.page-soft-card">
+		<Setter Property="Background" Value="{StaticResource AppShellSoftBrush}" />
+		<Setter Property="BorderBrush" Value="{StaticResource AppShellBorderBrush}" />
+		<Setter Property="BorderThickness" Value="1" />
+		<Setter Property="CornerRadius" Value="12" />
+		<Setter Property="Padding" Value="12" />
+	</Style>
+	<Style Selector="Border.page-pill">
+		<Setter Property="Background" Value="{StaticResource AppShellAccentSoftBrush}" />
+		<Setter Property="BorderBrush" Value="{StaticResource AppShellBorderBrush}" />
+		<Setter Property="BorderThickness" Value="1" />
+		<Setter Property="CornerRadius" Value="999" />
+		<Setter Property="Padding" Value="10,4" />
+	</Style>
+
+	<!--  文本层级  -->
+	<Style Selector="TextBlock.page-eyebrow">
+		<Setter Property="FontSize" Value="12" />
+		<Setter Property="Foreground" Value="{StaticResource AppShellMutedBrush}" />
+	</Style>
+	<Style Selector="TextBlock.page-title">
+		<Setter Property="FontSize" Value="22" />
+		<Setter Property="FontWeight" Value="SemiBold" />
+		<Setter Property="Foreground" Value="{StaticResource AppShellTitleBrush}" />
+	</Style>
+	<Style Selector="TextBlock.page-subtitle">
+		<Setter Property="FontSize" Value="13" />
+		<Setter Property="Foreground" Value="{StaticResource AppShellTextBrush}" />
+	</Style>
+	<Style Selector="TextBlock.section-title">
+		<Setter Property="FontSize" Value="15" />
+		<Setter Property="FontWeight" Value="SemiBold" />
+		<Setter Property="Foreground" Value="{StaticResource AppShellTitleBrush}" />
+	</Style>
+	<Style Selector="TextBlock.field-label">
+		<Setter Property="FontSize" Value="12" />
+		<Setter Property="Foreground" Value="{StaticResource AppShellMutedBrush}" />
+	</Style>
+	<Style Selector="TextBlock.field-value">
+		<Setter Property="FontSize" Value="14" />
+		<Setter Property="Foreground" Value="{StaticResource AppShellTitleBrush}" />
+	</Style>
+	<Style Selector="TextBlock.metric-value">
+		<Setter Property="FontSize" Value="26" />
+		<Setter Property="FontWeight" Value="SemiBold" />
+		<Setter Property="Foreground" Value="{StaticResource AppShellPrimaryBrush}" />
+	</Style>
+
+	<!--  强调型数值（如 MFA 动态码），用成功色突出显示  -->
+	<Style Selector="TextBlock.metric-value.accent">
+		<Setter Property="Foreground" Value="{StaticResource AppShellSuccessBrush}" />
+		<Setter Property="FontFamily" Value="Consolas, Cascadia Mono, monospace" />
+	</Style>
+
+	<!--  外壳区域  -->
+	<Style Selector="Border.shell-topbar">
+		<Setter Property="Background" Value="#FAFCFF" />
+		<Setter Property="BorderBrush" Value="{StaticResource AppShellBorderBrush}" />
+		<Setter Property="BorderThickness" Value="0,0,0,1" />
+		<Setter Property="Padding" Value="16,10" />
+	</Style>
+	<Style Selector="Border.shell-sidebar">
+		<Setter Property="Background" Value="#FBFDFF" />
+		<Setter Property="BorderBrush" Value="{StaticResource AppShellBorderBrush}" />
+		<Setter Property="BorderThickness" Value="0,0,1,0" />
+		<Setter Property="Width" Value="212" />
+	</Style>
+	<Style Selector="Border.shell-content-host">
+		<Setter Property="Background" Value="Transparent" />
+	</Style>
+	<!--  右侧日志面板宿主：固定在内容区右侧，收起时列宽塌陷为 0  -->
+	<Style Selector="Border.shell-log-host">
+		<Setter Property="Width" Value="340" />
+		<Setter Property="Background" Value="#FAFCFF" />
+		<Setter Property="BorderBrush" Value="{StaticResource AppShellBorderBrush}" />
+		<Setter Property="BorderThickness" Value="1,0,0,0" />
+	</Style>
+	<Style Selector="Border.shell-footer">
+		<Setter Property="Background" Value="#FAFCFF" />
+		<Setter Property="BorderBrush" Value="{StaticResource AppShellBorderBrush}" />
+		<Setter Property="BorderThickness" Value="0,1,0,0" />
+		<Setter Property="Padding" Value="12,6" />
+	</Style>
+	<Style Selector="Border.shell-status-chip">
+		<Setter Property="Background" Value="{StaticResource AppShellSoftBrush}" />
+		<Setter Property="BorderBrush" Value="{StaticResource AppShellBorderBrush}" />
+		<Setter Property="BorderThickness" Value="1" />
+		<Setter Property="CornerRadius" Value="999" />
+		<Setter Property="Padding" Value="10,4" />
+	</Style>
+	<Style Selector="TextBlock.nav-group">
+		<Setter Property="Margin" Value="20,14,12,6" />
+		<Setter Property="FontSize" Value="11" />
+		<Setter Property="Foreground" Value="{StaticResource AppShellMutedBrush}" />
+	</Style>
+
+	<!--  状态灯：默认灰，ok 绿、warn 橙、err 红  -->
+	<Style Selector="Ellipse.lamp">
+		<Setter Property="Width" Value="9" />
+		<Setter Property="Height" Value="9" />
+		<Setter Property="VerticalAlignment" Value="Center" />
+		<Setter Property="Fill" Value="{StaticResource AppShellMutedBrush}" />
+	</Style>
+	<Style Selector="Ellipse.lamp.ok">
+		<Setter Property="Fill" Value="{StaticResource AppShellSuccessBrush}" />
+	</Style>
+	<Style Selector="Ellipse.lamp.warn">
+		<Setter Property="Fill" Value="{StaticResource AppShellWarningBrush}" />
+	</Style>
+	<Style Selector="Ellipse.lamp.err">
+		<Setter Property="Fill" Value="{StaticResource AppShellErrorBrush}" />
+	</Style>
+
+	<!--  端口转发列表：套用外壳配色，去掉 DataGrid 默认的重描边与斑马纹  -->
+	<Style Selector="DataGrid.shell-grid">
+		<Setter Property="Background" Value="Transparent" />
+		<Setter Property="BorderThickness" Value="0" />
+		<Setter Property="RowHeight" Value="40" />
+		<Setter Property="ColumnHeaderHeight" Value="38" />
+		<Setter Property="GridLinesVisibility" Value="Horizontal" />
+		<Setter Property="HorizontalGridLinesBrush" Value="{StaticResource AppShellBorderBrush}" />
+		<Setter Property="VerticalGridLinesBrush" Value="Transparent" />
+		<Setter Property="HeadersVisibility" Value="Column" />
+		<Setter Property="FontSize" Value="13" />
+		<Setter Property="RowBackground" Value="Transparent" />
+	</Style>
+	<Style Selector="DataGrid.shell-grid DataGridColumnHeader">
+		<Setter Property="Background" Value="{StaticResource AppShellSoftBrush}" />
+		<Setter Property="Foreground" Value="{StaticResource AppShellMutedBrush}" />
+		<Setter Property="FontSize" Value="12" />
+		<Setter Property="FontWeight" Value="SemiBold" />
+		<Setter Property="Padding" Value="10,0" />
+	</Style>
+	<Style Selector="DataGrid.shell-grid DataGridRow">
+		<Setter Property="Background" Value="Transparent" />
+	</Style>
+	<Style Selector="DataGrid.shell-grid DataGridRow:pointerover /template/ Rectangle#BackgroundRectangle">
+		<Setter Property="Fill" Value="#F5F9FF" />
+	</Style>
+	<Style Selector="DataGrid.shell-grid TextBlock">
+		<Setter Property="VerticalAlignment" Value="Center" />
+		<Setter Property="Foreground" Value="{StaticResource AppShellTextBrush}" />
+	</Style>
+
+	<!--  输入控件统一高度  -->
+	<Style Selector="TextBox.compact">
+		<Setter Property="MinHeight" Value="32" />
+		<Setter Property="Height" Value="32" />
+		<Setter Property="VerticalContentAlignment" Value="Center" />
+		<Setter Property="FontSize" Value="13" />
+	</Style>
+	<Style Selector="ComboBox.compact">
+		<Setter Property="MinHeight" Value="32" />
+		<Setter Property="Height" Value="32" />
+		<Setter Property="FontSize" Value="13" />
+		<Setter Property="VerticalContentAlignment" Value="Center" />
+	</Style>
+</Styles>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
+  <!-- This manifest is used on Windows only.
+       Don't remove it as it might cause problems with window transparency and embeded controls.
+       For more details visit https://learn.microsoft.com/en-us/windows/win32/sbscs/application-manifests -->
+  <assemblyIdentity version="1.0.0.0" name="JaSeq.Desktop"/>
+  <trustInfo xmlns="urn:schemas-microsoft-com:asm.v2">
+    <security>
+      <requestedPrivileges xmlns="urn:schemas-microsoft-com:asm.v3">
+        <!--
+            UAC 清单选项：本程序只做用户级操作（SSH 转发、读写程序目录下的 Config/Logs），
+            不需要管理员权限，因此固定声明 asInvoker。
+            显式声明的作用：
+            1. 让 Windows 明确知道这是"感知 UAC"的应用，不再按旧版遗留程序做启发式判定与
+               文件和注册表虚拟化，避免配置被重定向到 VirtualStore 后读不到；
+            2. 避免部分系统/安全软件把"未声明执行级别"当作未知程序，弹出额外的确认提示。
+            如果将来确实需要提权，把下面这行换成 requireAdministrator：
+            <requestedExecutionLevel level="requireAdministrator" uiAccess="false" />
+        -->
+        <requestedExecutionLevel level="asInvoker" uiAccess="false" />
+      </requestedPrivileges>
+    </security>
+  </trustInfo>
+  <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1">
+    <application>
+      <!--
+          声明适用与已测试的 Windows 版本。列全后 Windows 才按本程序真实支持的版本运行，
+          否则会退回最保守的兼容层，某些系统上会附带额外的兼容性/安全确认提示。
+          与公司内其他桌面项目（Sensor_WorkHelper）保持一致的声明范围。
+      -->
+
+      <!-- Windows Vista -->
+      <supportedOS Id="{e2011457-1546-43c5-a5fe-008deee3d3f0}" />
+
+      <!-- Windows 7 -->
+      <supportedOS Id="{35138b9a-5d96-4fbd-8e2d-a2440225f93a}" />
+
+      <!-- Windows 8 -->
+      <supportedOS Id="{4a2f28e3-53b9-4441-ba9c-d69d4a4a6e38}" />
+
+      <!-- Windows 8.1 -->
+      <supportedOS Id="{1f676c76-80e1-4239-95bb-83d0f6d0da78}" />
+
+      <!-- Windows 10 / 11 -->
+      <supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}" />
+    </application>
+  </compatibility>
+</assembly>

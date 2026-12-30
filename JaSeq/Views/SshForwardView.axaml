@@ -1,0 +1,159 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:viewModels="clr-namespace:JaSeq.ViewModels"
+			 mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="680"
+			 x:Class="JaSeq.Views.SshForwardView"
+			 x:DataType="viewModels:SshForwardViewModel">
+	<Design.DataContext>
+		<viewModels:SshForwardViewModel />
+	</Design.DataContext>
+
+	<Grid RowDefinitions="Auto,Auto,Auto,*" RowSpacing="16">
+		<!--  页头：标题说明 + 全局操作  -->
+		<Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+			<StackPanel Spacing="4" VerticalAlignment="Center">
+				<TextBlock Classes="page-eyebrow" Text="SSH TUNNEL" />
+				<TextBlock Classes="page-title" Text="SSH 代理" />
+				<TextBlock Classes="page-subtitle"
+						   Text="使用账号 MFA 动态码登录中转服务器，把远端业务端口映射到本机，供上位机与调试工具直接访问。" />
+			</StackPanel>
+			<StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+				<Button Command="{Binding ConnectSsh}"
+						Content="连接 SSH"
+						IsEnabled="{Binding !Model.SshForward.IsConnected}"
+						Theme="{StaticResource PrimaryButtonTheme}" />
+				<Button Command="{Binding DisconnectSsh}"
+						Content="断开连接"
+						IsEnabled="{Binding Model.SshForward.IsConnected}"
+						Theme="{StaticResource SecondaryButtonTheme}" />
+				<Button Command="{Binding RefreshMfaCode}"
+						Content="刷新动态码"
+						Theme="{StaticResource GhostButtonTheme}" />
+			</StackPanel>
+		</Grid>
+
+		<!--  状态概览卡片  -->
+		<Border Grid.Row="1" Classes="page-card">
+			<Grid ColumnDefinitions="1.4*,*,*" ColumnSpacing="24">
+				<StackPanel Spacing="8">
+					<TextBlock Classes="field-label" Text="连接状态" />
+					<StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+						<Ellipse Classes="lamp"
+								 Classes.ok="{Binding Model.SshForward.IsConnected}"
+								 Classes.err="{Binding !Model.SshForward.IsConnected}" />
+						<TextBlock Classes="metric-value" Text="{Binding Model.SshForward.StatusText}" />
+					</StackPanel>
+				</StackPanel>
+				<StackPanel Grid.Column="1" Spacing="8">
+					<TextBlock Classes="field-label" Text="中转服务器" />
+					<!--  服务器地址为长字符串，缩小字号并允许截断，避免挤压同行的 MFA 动态码  -->
+					<TextBlock Classes="metric-value"
+							   FontSize="17"
+							   Text="{Binding Model.SshForward.ServerAddress}"
+							   TextTrimming="CharacterEllipsis" />
+				</StackPanel>
+				<StackPanel Grid.Column="2" Spacing="8">
+					<TextBlock Classes="field-label" Text="MFA 动态码" />
+					<!--  动态码常需粘贴到其它系统，直接点击文字即可复制，无需额外按钮  -->
+					<TextBlock Classes="metric-value accent"
+							   Text="{Binding Model.SshForward.MfaCode}"
+							   Cursor="Hand"
+							   ToolTip.Tip="点击复制动态码"
+							   PointerPressed="OnMfaCodePointerPressed" />
+				</StackPanel>
+			</Grid>
+		</Border>
+
+		<!--  端口转发配置卡片  -->
+		<Border Grid.Row="2" Classes="page-card">
+			<Grid RowDefinitions="Auto,Auto" RowSpacing="14">
+				<Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+					<StackPanel Spacing="4" VerticalAlignment="Center">
+						<TextBlock Classes="section-title" Text="新增端口转发" />
+						<TextBlock Classes="page-subtitle" Text="本地端口为本机监听端口，目标主机与端口为中转服务器一侧可访问的业务地址。" />
+					</StackPanel>
+					<StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+						<Button Command="{Binding RefreshPortStatus}"
+								Content="刷新转发状态"
+								Theme="{StaticResource GhostButtonTheme}" />
+						<Button Command="{Binding StopAllForwards}"
+								Content="停止全部转发"
+								Theme="{StaticResource SecondaryButtonTheme}" />
+					</StackPanel>
+				</Grid>
+
+				<Grid Grid.Row="1" ColumnDefinitions="Auto,120,Auto,*,Auto,120,Auto" ColumnSpacing="10">
+					<TextBlock Classes="field-label" Text="本地端口" VerticalAlignment="Center" />
+					<TextBox Grid.Column="1" Classes="compact"
+							 Text="{Binding InputLocalPort}"
+							 PlaceholderText="3307" />
+					<TextBlock Grid.Column="2" Classes="field-label" Text="目标主机" VerticalAlignment="Center" />
+					<TextBox Grid.Column="3" Classes="compact"
+							 Text="{Binding InputTargetHost}"
+							 PlaceholderText="192.168.1.100" />
+					<TextBlock Grid.Column="4" Classes="field-label" Text="目标端口" VerticalAlignment="Center" />
+					<TextBox Grid.Column="5" Classes="compact"
+							 Text="{Binding InputRemotePort}"
+							 PlaceholderText="20001" />
+					<Button Grid.Column="6"
+							Command="{Binding AddPortForward}"
+							Content="添加"
+							Theme="{StaticResource PrimaryButtonTheme}" />
+				</Grid>
+			</Grid>
+		</Border>
+
+		<!--  转发列表卡片  -->
+		<Border Grid.Row="3" Classes="page-card">
+			<Grid RowDefinitions="Auto,*" RowSpacing="12">
+				<Grid ColumnDefinitions="*,Auto">
+					<TextBlock Classes="section-title" Text="转发列表" VerticalAlignment="Center" />
+					<Border Grid.Column="1" Classes="page-pill">
+						<TextBlock Text="{Binding Model.SshForward.PortForward.Count, StringFormat='共 {0} 条配置'}" />
+					</Border>
+				</Grid>
+				<!--  端口统一由上方表单的「添加」按钮新增，不使用 DataGrid 内置新增行，避免占位行参与行回收  -->
+				<DataGrid Grid.Row="1"
+						  Classes="shell-grid"
+						  ItemsSource="{Binding Model.SshForward.PortForward}"
+						  CanUserAddRows="False"
+						  CellEditEnded="OnPortGridCellEditEnded"
+						  MinHeight="160">
+					<DataGrid.Columns>
+						<DataGridTextColumn Header="本地端口" Binding="{Binding LocalPort}" Width="110" />
+						<DataGridTextColumn Header="目标主机" Binding="{Binding TargetHost}" Width="*" />
+						<DataGridTextColumn Header="目标端口" Binding="{Binding RemotePort}" Width="110" />
+						<DataGridTextColumn Header="备注" Binding="{Binding Remark}" Width="180" />
+						<DataGridTemplateColumn Header="操作" Width="250">
+							<DataGridTemplateColumn.CellTemplate>
+								<!--  模板内使用运行时绑定，与项目其它页面的按钮绑定写法保持一致  -->
+								<DataTemplate x:CompileBindings="False">
+									<StackPanel Orientation="Horizontal" Spacing="8">
+										<Button Content="打开"
+												Theme="{StaticResource RowButtonTheme}"
+												Command="{Binding DataContext.PortForwardOpen, RelativeSource={RelativeSource AncestorType=UserControl}}"
+												CommandParameter="{Binding}" />
+										<Button Content="关闭"
+												Theme="{StaticResource RowButtonTheme}"
+												Command="{Binding DataContext.PortForwardClose, RelativeSource={RelativeSource AncestorType=UserControl}}"
+												CommandParameter="{Binding}" />
+										<Button Content="浏览器"
+												Theme="{StaticResource RowButtonTheme}"
+												Command="{Binding DataContext.BrowserOpen, RelativeSource={RelativeSource AncestorType=UserControl}}"
+												CommandParameter="{Binding}" />
+										<Button Content="删除"
+												Theme="{StaticResource RowButtonTheme}"
+												Command="{Binding DataContext.RemovePortConfig, RelativeSource={RelativeSource AncestorType=UserControl}}"
+												CommandParameter="{Binding}" />
+									</StackPanel>
+								</DataTemplate>
+							</DataGridTemplateColumn.CellTemplate>
+						</DataGridTemplateColumn>
+					</DataGrid.Columns>
+				</DataGrid>
+			</Grid>
+		</Border>
+	</Grid>
+</UserControl>

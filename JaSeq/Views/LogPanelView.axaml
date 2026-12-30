@@ -1,0 +1,97 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:models="clr-namespace:JaSeq.Models"
+			 xmlns:viewModels="clr-namespace:JaSeq.ViewModels"
+			 mc:Ignorable="d" d:DesignWidth="340" d:DesignHeight="620"
+			 x:Class="JaSeq.Views.LogPanelView"
+			 x:DataType="viewModels:LogPanelViewModel">
+	<!--
+		右侧运行日志面板：替代原先逐条弹出的右上角通知。
+		连续操作（开 SSH、启停端口转发）只在这里追加记录，不再遮挡窗口的最小化/关闭按钮。
+	-->
+	<Grid Margin="14,12,14,10" RowDefinitions="Auto,Auto,Auto,*" RowSpacing="10">
+		<!--  标题行：标题 / 条数胶囊 / 清空 / 收起  -->
+		<Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8">
+			<TextBlock VerticalAlignment="Center" Classes="section-title" Text="运行日志" />
+			<Border Grid.Column="1" Padding="8,2" HorizontalAlignment="Right" VerticalAlignment="Center" Classes="page-pill">
+				<TextBlock Classes="page-eyebrow" Text="{Binding Log.LogCount, StringFormat='共 {0} 条'}" />
+			</Border>
+			<Button Grid.Column="2"
+					MinHeight="26" Padding="10,4" VerticalAlignment="Center"
+					Command="{Binding ClearLogsCommand}"
+					Content="清空" FontSize="12"
+					Theme="{StaticResource GhostButtonTheme}"
+					ToolTip.Tip="清空全部日志" />
+			<Button Grid.Column="3"
+					MinHeight="26" Padding="8,4" VerticalAlignment="Center"
+					Command="{Binding ToggleLogPanelCommand}"
+					Theme="{StaticResource GhostButtonTheme}"
+					ToolTip.Tip="收起日志面板">
+				<Path Width="12" Height="12" Stretch="Uniform"
+					  Data="M 19 6.41 L 17.59 5 L 12 10.59 L 6.41 5 L 5 6.41 L 10.59 12 L 5 17.59 L 6.41 19 L 12 13.41 L 17.59 19 L 19 17.59 L 13.41 12 Z"
+					  Fill="{StaticResource AppShellMutedBrush}" />
+			</Button>
+		</Grid>
+		<TextBlock Grid.Row="1"
+				   Classes="page-eyebrow"
+				   Text="集中显示系统、流程与设备通信的公共日志，最新记录保持在顶部。"
+				   TextWrapping="Wrap" />
+		<!--  日志开关：关闭后不再收集界面日志（文件日志不受影响），用于长时间运行时抑制刷新开销  -->
+		<ToggleSwitch Grid.Row="2"
+					  FontSize="12"
+					  IsChecked="{Binding Log.IsLoggingEnabled}"
+					  OffContent="日志已暂停"
+					  OnContent="日志记录中" />
+		<!--  日志列表与空状态互斥显示，用 Panel 叠加避免多占一行高度  -->
+		<Panel Grid.Row="3">
+			<ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+				<ItemsControl ItemsSource="{Binding Log.Logs}">
+					<ItemsControl.ItemTemplate>
+						<DataTemplate x:DataType="models:LogItemModel">
+							<Border Margin="0,0,4,6"
+									Background="{Binding Level, Converter={StaticResource LogLevelToColorConverter}, ConverterParameter='Bg'}"
+									BorderBrush="{Binding Level, Converter={StaticResource LogLevelToColorConverter}, ConverterParameter='Border'}"
+									BorderThickness="1"
+									CornerRadius="8">
+								<Grid ColumnDefinitions="3,*">
+									<!--  左侧色条：不靠文字也能一眼区分级别  -->
+									<Border Background="{Binding Level, Converter={StaticResource LogLevelToColorConverter}, ConverterParameter='Accent'}"
+											CornerRadius="2,0,0,2" />
+									<Grid Grid.Column="1" Margin="9,7" RowDefinitions="Auto,Auto" RowSpacing="3">
+										<Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="6">
+											<TextBlock VerticalAlignment="Center" FontSize="11"
+													   Foreground="{StaticResource AppShellMutedBrush}"
+													   Text="{Binding Timestamp, StringFormat='{}{0:HH:mm:ss}'}" />
+											<Border Grid.Column="1" Padding="5,1"
+													Background="{Binding Level, Converter={StaticResource LogLevelToColorConverter}}"
+													CornerRadius="4">
+												<TextBlock FontSize="10" FontWeight="SemiBold" Foreground="#FFFFFF" Text="{Binding Level}" />
+											</Border>
+											<TextBlock Grid.Column="2"
+													   HorizontalAlignment="Right" VerticalAlignment="Center"
+													   FontSize="11"
+													   Foreground="{StaticResource AppShellMutedBrush}"
+													   Text="{Binding Source}"
+													   TextTrimming="CharacterEllipsis" />
+										</Grid>
+										<TextBlock Grid.Row="1"
+												   FontSize="12"
+												   Foreground="{StaticResource AppShellTextBrush}"
+												   Text="{Binding Message}"
+												   TextWrapping="Wrap" />
+									</Grid>
+								</Grid>
+							</Border>
+						</DataTemplate>
+					</ItemsControl.ItemTemplate>
+				</ItemsControl>
+			</ScrollViewer>
+			<TextBlock HorizontalAlignment="Center" VerticalAlignment="Center"
+					   Classes="page-eyebrow"
+					   IsVisible="{Binding Log.IsEmpty}"
+					   Text="暂无日志记录" />
+		</Panel>
+	</Grid>
+</UserControl>

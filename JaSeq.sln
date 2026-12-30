@@ -1,0 +1,60 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.11.35312.102
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "JaSeq", "JaSeq\JaSeq.csproj", "{37013B07-FEA6-4A5F-811B-194193D79BB4}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "JaSeq.Android", "JaSeq.Android\JaSeq.Android.csproj", "{01D2C707-CBEF-4BC1-BB6E-52E84AA5EC11}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "JaSeq.Browser", "JaSeq.Browser\JaSeq.Browser.csproj", "{3C024434-D33B-4242-801B-6A0F859C31D7}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "JaSeq.Desktop", "JaSeq.Desktop\JaSeq.Desktop.csproj", "{62DB97C6-FC2C-4C91-A9EE-DAC04CEE83C6}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "dlls", "dlls", "{FAFC18BB-E20A-41B9-A94E-48E4B246941A}"
+	ProjectSection(SolutionItems) = preProject
+		Dlls\SensorAutoTestServiceStandard.dll = Dlls\SensorAutoTestServiceStandard.dll
+		Dlls\SensorCoreStandard.dll = Dlls\SensorCoreStandard.dll
+		Dlls\SensorFunctionsStandard.dll = Dlls\SensorFunctionsStandard.dll
+		Dlls\SensorInstrumentStandard.dll = Dlls\SensorInstrumentStandard.dll
+		Dlls\SensorInst_StgHighVoltPower.dll = Dlls\SensorInst_StgHighVoltPower.dll
+		Dlls\SensorMmcGrpcClientStandard.dll = Dlls\SensorMmcGrpcClientStandard.dll
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{3951A5A4-F17D-49C8-ADC3-C7283D3E02B5}"
+	ProjectSection(SolutionItems) = preProject
+		.editorconfig = .editorconfig
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{37013B07-FEA6-4A5F-811B-194193D79BB4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{37013B07-FEA6-4A5F-811B-194193D79BB4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{37013B07-FEA6-4A5F-811B-194193D79BB4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{37013B07-FEA6-4A5F-811B-194193D79BB4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{01D2C707-CBEF-4BC1-BB6E-52E84AA5EC11}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{01D2C707-CBEF-4BC1-BB6E-52E84AA5EC11}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{01D2C707-CBEF-4BC1-BB6E-52E84AA5EC11}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{01D2C707-CBEF-4BC1-BB6E-52E84AA5EC11}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{01D2C707-CBEF-4BC1-BB6E-52E84AA5EC11}.Release|Any CPU.Build.0 = Release|Any CPU
+		{01D2C707-CBEF-4BC1-BB6E-52E84AA5EC11}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{3C024434-D33B-4242-801B-6A0F859C31D7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3C024434-D33B-4242-801B-6A0F859C31D7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3C024434-D33B-4242-801B-6A0F859C31D7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3C024434-D33B-4242-801B-6A0F859C31D7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{62DB97C6-FC2C-4C91-A9EE-DAC04CEE83C6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{62DB97C6-FC2C-4C91-A9EE-DAC04CEE83C6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{62DB97C6-FC2C-4C91-A9EE-DAC04CEE83C6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{62DB97C6-FC2C-4C91-A9EE-DAC04CEE83C6}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {759270D3-EA18-441A-B0F8-D3D7920F73E6}
+	EndGlobalSection
+EndGlobal

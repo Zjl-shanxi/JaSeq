@@ -1,0 +1,20 @@
+<Application
+    x:Class="JaSeq.App"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:semi="https://irihi.tech/semi"
+    xmlns:u-semi="https://irihi.tech/ursa/themes/semi"
+    RequestedThemeVariant="Light">
+    <!--  固定浅色主题：测试系统统一使用浅色商务外观，避免跟随系统深色主题导致配色错乱  -->
+    <Application.Resources>
+        <FontFamily x:Key="FontYaHei">avares://JaSeq/Assets/微软雅黑.ttf#Microsoft YaHei</FontFamily>
+    </Application.Resources>
+    <Application.Styles>
+        <FluentTheme />
+        <semi:SemiTheme Locale="zh-CN" />
+        <u-semi:SemiTheme Locale="zh-CN" />
+        <semi:ProDataGridSemiTheme />
+        <!--  外壳与页面统一样式，需在主题之后加载以覆盖默认控件外观  -->
+        <StyleInclude Source="avares://JaSeq/Styles/StylesBase.axaml" />
+    </Application.Styles>
+</Application>

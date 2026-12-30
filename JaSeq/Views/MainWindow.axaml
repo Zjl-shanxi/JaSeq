@@ -1,0 +1,200 @@
+<Window x:Class="JaSeq.Views.MainWindow"
+		xmlns="https://github.com/avaloniaui"
+		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+		xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+		xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+		xmlns:views="clr-namespace:JaSeq.Views"
+		Title="JaSeq 智能测控平台 - 陕西晟思智能测控有限公司"
+		Width="1180"
+		Height="760"
+		MinWidth="980"
+		MinHeight="640"
+		Background="{StaticResource AppShellBackgroundBrush}"
+		ExtendClientAreaTitleBarHeightHint="40"
+		ExtendClientAreaToDecorationsHint="True"
+		FontFamily="{StaticResource FontYaHei}"
+		Icon="/Assets/sensor.ico"
+		WindowDecorations="BorderOnly"
+		WindowStartupLocation="CenterScreen"
+		WindowState="Normal"
+		d:DesignHeight="760"
+		d:DesignWidth="1180"
+		mc:Ignorable="d">
+	<Window.Resources>
+		<!--  标题栏窗口按钮：完全自绘，避免 Semi/Fluent 按钮模板把深浅配色改回去  -->
+		<ControlTheme x:Key="TitleBarButtonTheme" TargetType="Button">
+			<Setter Property="Width" Value="46" />
+			<Setter Property="Height" Value="40" />
+			<Setter Property="MinWidth" Value="0" />
+			<Setter Property="MinHeight" Value="0" />
+			<Setter Property="Padding" Value="0" />
+			<Setter Property="Background" Value="Transparent" />
+			<Setter Property="BorderThickness" Value="0" />
+			<Setter Property="CornerRadius" Value="0" />
+			<Setter Property="Cursor" Value="Hand" />
+			<Setter Property="HorizontalAlignment" Value="Stretch" />
+			<Setter Property="VerticalAlignment" Value="Stretch" />
+			<Setter Property="Template">
+				<ControlTemplate>
+					<Border Background="{TemplateBinding Background}">
+						<ContentPresenter HorizontalAlignment="Center"
+										  VerticalAlignment="Center"
+										  Content="{TemplateBinding Content}" />
+					</Border>
+				</ControlTemplate>
+			</Setter>
+			<Style Selector="^:pointerover">
+				<Setter Property="Background" Value="#2EFFFFFF" />
+			</Style>
+			<Style Selector="^:pressed">
+				<Setter Property="Background" Value="#4DFFFFFF" />
+			</Style>
+		</ControlTheme>
+		<!--  关闭按钮：悬停切换为系统红，符合用户直觉  -->
+		<ControlTheme x:Key="TitleBarCloseButtonTheme" TargetType="Button">
+			<Setter Property="Width" Value="46" />
+			<Setter Property="Height" Value="40" />
+			<Setter Property="MinWidth" Value="0" />
+			<Setter Property="MinHeight" Value="0" />
+			<Setter Property="Padding" Value="0" />
+			<Setter Property="Background" Value="Transparent" />
+			<Setter Property="BorderThickness" Value="0" />
+			<Setter Property="CornerRadius" Value="0" />
+			<Setter Property="Cursor" Value="Hand" />
+			<Setter Property="HorizontalAlignment" Value="Stretch" />
+			<Setter Property="VerticalAlignment" Value="Stretch" />
+			<Setter Property="Template">
+				<ControlTemplate>
+					<Border Background="{TemplateBinding Background}">
+						<ContentPresenter HorizontalAlignment="Center"
+										  VerticalAlignment="Center"
+										  Content="{TemplateBinding Content}" />
+					</Border>
+				</ControlTemplate>
+			</Setter>
+			<Style Selector="^:pointerover">
+				<Setter Property="Background" Value="#C42B1C" />
+			</Style>
+			<Style Selector="^:pressed">
+				<Setter Property="Background" Value="#A32218" />
+			</Style>
+		</ControlTheme>
+	</Window.Resources>
+	<Window.Styles>
+		<!--
+			自绘标题栏：取代 Windows 原生白色标题栏，用品牌中蓝与整体浅蓝商务风统一。
+			配色比外壳主色 #234B84 浅一档，避免深色块与浅色内容区形成过强对比产生「压头感」，
+			同时保证白字对比度 6.4:1、副信息 5.1:1，均过 WCAG AA。
+		-->
+		<Style Selector="Border.app-titlebar">
+			<Setter Property="Height" Value="40" />
+			<Setter Property="Background">
+				<Setter.Value>
+					<LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
+						<GradientStop Offset="0" Color="#2E5488" />
+						<GradientStop Offset="1" Color="#385F96" />
+					</LinearGradientBrush>
+				</Setter.Value>
+			</Setter>
+		</Style>
+	</Window.Styles>
+	<Grid RowDefinitions="40,*">
+		<!--
+			自绘标题栏：Win10 不支持 DWM 标题栏染色，因此关闭系统装饰后自己画一条品牌色标题栏，
+			保证全平台配色一致。整条标题栏可拖拽，双击在最大化 / 还原之间切换。
+		-->
+		<Border Name="AppTitleBar"
+				Grid.Row="0"
+				Classes="app-titlebar"
+				DoubleTapped="OnTitleBarDoubleTapped"
+				PointerPressed="OnTitleBarPointerPressed">
+			<Grid ColumnDefinitions="*,Auto">
+				<Grid Grid.Column="0"
+					  Margin="12,0,0,0"
+					  VerticalAlignment="Center"
+					  ColumnDefinitions="Auto,Auto,Auto,*"
+					  ColumnSpacing="8">
+					<!--  品牌标识使用项目 logo，与任务栏 / 桌面图标同源，避免自绘字母方块带来的不一致  -->
+					<Image Width="22" Height="22"
+						   VerticalAlignment="Center"
+						   Source="/Images/logo.png"
+						   Stretch="Uniform" />
+					<!--
+						标题栏遵循 Windows「系统名 — 公司名」惯例：任务栏、Alt+Tab、窗口列表都以系统名识别窗口，
+						因此系统名为第一层级（白色 SemiBold 13），公司名退为副信息（#D6E4F7 11.5）。
+					-->
+					<TextBlock Grid.Column="1"
+							   VerticalAlignment="Center"
+							   FontSize="13"
+							   FontWeight="SemiBold"
+							   Foreground="#FFFFFF"
+							   Text="JaSeq 智能测控平台"
+							   TextTrimming="CharacterEllipsis" />
+					<Border Grid.Column="2"
+							Width="1"
+							Height="12"
+							Background="#4DFFFFFF" />
+					<TextBlock Grid.Column="3"
+							   VerticalAlignment="Center"
+							   FontSize="11.5"
+							   Foreground="#D6E4F7"
+							   Text="陕西晟思智能测控有限公司"
+							   TextTrimming="CharacterEllipsis" />
+				</Grid>
+				<Grid Grid.Column="1" ColumnDefinitions="Auto,Auto,Auto">
+					<Button Name="TitleBarMinimizeButton"
+							Grid.Column="0"
+							AutomationProperties.Name="最小化"
+							Click="OnTitleBarMinimizeClick"
+							Theme="{StaticResource TitleBarButtonTheme}">
+						<!--  最小化图标用 1px 矩形：零高度的 Path 在 Avalonia 中不会渲染  -->
+						<Rectangle Width="10" Height="1" Fill="#FFFFFF" />
+					</Button>
+					<Button Name="TitleBarMaximizeButton"
+							Grid.Column="1"
+							AutomationProperties.Name="最大化"
+							Click="OnTitleBarMaximizeClick"
+							Theme="{StaticResource TitleBarButtonTheme}">
+						<Panel Width="10" Height="10" Background="Transparent">
+							<!--  还原图标：窗口处于最大化状态时显示  -->
+							<Path Name="TitleBarRestoreIcon"
+								  Data="M0.5,2.5 L7.5,2.5 L7.5,9.5 L0.5,9.5 Z M2.5,2.5 L2.5,0.5 L9.5,0.5 L9.5,7.5 L7.5,7.5"
+								  IsVisible="False"
+								  Stroke="#FFFFFF"
+								  StrokeThickness="1.1" />
+							<!--  最大化图标：窗口处于普通状态时显示  -->
+							<Path Name="TitleBarMaximizeIcon"
+								  Data="M0.5,0.5 L9.5,0.5 L9.5,9.5 L0.5,9.5 Z"
+								  Stroke="#FFFFFF"
+								  StrokeThickness="1.1" />
+						</Panel>
+					</Button>
+					<Button Name="TitleBarCloseButton"
+							Grid.Column="2"
+							AutomationProperties.Name="关闭"
+							Click="OnTitleBarCloseClick"
+							Theme="{StaticResource TitleBarCloseButtonTheme}">
+						<Path Width="10" Height="10"
+							  Data="M0,0 L10,10 M10,0 L0,10"
+							  Stroke="#FFFFFF"
+							  StrokeThickness="1.1" />
+					</Button>
+				</Grid>
+			</Grid>
+		</Border>
+		<!--  主体由 MainView 承载，DataContext 由 Window 向下继承  -->
+		<views:MainView Grid.Row="1" />
+		<!--  标题栏底部投影：声明顺序在 MainView 之后，因此叠在其上层，柔化深蓝与浅色内容区的硬边界  -->
+		<Border Grid.Row="1"
+				Height="4"
+				VerticalAlignment="Top"
+				IsHitTestVisible="False">
+			<Border.Background>
+				<LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+					<GradientStop Offset="0" Color="#2E1E4174" />
+					<GradientStop Offset="1" Color="#001E4174" />
+				</LinearGradientBrush>
+			</Border.Background>
+		</Border>
+	</Grid>
+</Window>
